@@ -1,3 +1,4 @@
+import numpy as np
 import cv2
 
 UKURAN = (100, 100)
@@ -8,7 +9,11 @@ def preprocess(path):
     bgr = cv2.resize(bgr, UKURAN)
     gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY)
     blur = cv2.medianBlur(gray, 3)
-    _, mask = cv2.threshold(blur, 0, 255, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU)
+    _, mask = cv2.threshold(blur, 245, 255, cv2.THRESH_BINARY_INV)
+    mask = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
+    kontur, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    mask = np.zeros_like(mask)
+    cv2.drawContours(mask, [max(kontur, key=cv2.contourArea)], -1, 255, cv2.FILLED)
     return bgr, gray, blur, mask
 
 
