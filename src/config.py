@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 
 ROOT_DATASET = Path(r"C:\Users\User\Downloads\fruits-360-100x100-main\fruits-360-100x100-main")
@@ -14,4 +15,4 @@ JENIS = {
 
 JUMLAH_LATIH = 14
 JUMLAH_UJI = 6
-SEED = 42
+SEED = int(os.environ.get("SEED", 42))
